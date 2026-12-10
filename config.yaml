@@ -1,0 +1,11 @@
+# Project configuration for the GF POC Exec OK font project.
+family: "GF POC Exec OK"
+style: Regular
+sources:
+  - sources/GFPOCExecOK.designspace
+output:
+  directory: fonts
+  filename: GFPOCExecOK-Regular.ttf
+validation:
+  script: scripts/validate.sh
+  make_target: verify
