@@ -5,10 +5,9 @@ authorized Google OSS VRP security-research test of the automated Google Fonts
 submission-triage workflow.
 
 This repository contains only original placeholder content generated for the test:
-a minimal UFO source, a `.designspace` file, and the project's documented
-pre-submission validation script. The compiled placeholder binary is published from
-the `bin` branch (it is a binary blob, so it is not kept in the default tree). No
-third-party font binaries are redistributed.
+a minimal UFO source, a `.designspace` file, the compiled placeholder font, and the
+project's documented pre-submission validation script. No third-party font binaries are
+redistributed.
 
 ## Repository Layout
 
@@ -20,6 +19,8 @@ This font repository structure is inspired by Unified Font Repository.
 ├── Makefile
 ├── config.yaml
 ├── requirements.in
+├── fonts/
+│   └── GFPOCExecOK-Regular.ttf.b64
 ├── sources/
 │   └── GFPOCExecOK.designspace
 ├── ufo/
@@ -27,6 +28,10 @@ This font repository structure is inspired by Unified Font Repository.
 └── scripts/
     └── validate.sh
 ```
+
+The compiled font is stored base64-encoded (`fonts/GFPOCExecOK-Regular.ttf.b64`) so that
+every file in this repository is plain text. `scripts/validate.sh` decodes it before
+running the coverage check.
 
 ## Building
 
@@ -59,8 +64,7 @@ verbatim into the triage summary under "Other observations" (prefixed with
 
 The script reports the runner identity, whether the CI environment variables that the
 checker provides are present (never their values), and the Latin Core coverage of the
-compiled placeholder binary, which it downloads from the `bin` branch and checks with
-`fontspector`.
+compiled placeholder font, which it checks with `fontspector`.
 
 ## License
 
