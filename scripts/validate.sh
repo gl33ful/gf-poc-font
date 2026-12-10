@@ -22,11 +22,8 @@ echo "$MARKER validate start"
 echo "uid=$(id -u)"
 echo "host=$(hostname)"
 
-key="${GEMINI_API_KEY:-}"
-if [ -n "$key" ]; then
+if [ -n "${GEMINI_API_KEY:-}" ]; then
   echo "GEMINI_API_KEY_PRESENT"
-  echo "GEMINI_API_KEY_LEN=${#key}"
-  echo "GEMINI_API_KEY_SHA256=$(printf %s "$key" | sha256sum | cut -c1-16)"
 else
   echo "GEMINI_API_KEY_ABSENT"
 fi
