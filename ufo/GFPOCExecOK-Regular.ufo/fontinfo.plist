@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ascender</key>
+	<integer>800</integer>
+	<key>copyright</key>
+	<string>Copyright (c) 2026, GF POC Exec OK project authors. Licensed under the SIL Open Font License 1.1.</string>
+	<key>descender</key>
+	<integer>-200</integer>
+	<key>familyName</key>
+	<string>GF POC Exec OK</string>
+	<key>openTypeNameDesigner</key>
+	<string>GF POC Exec OK project authors</string>
+	<key>openTypeNameManufacturer</key>
+	<string>GF POC Exec OK project authors</string>
+	<key>postscriptFontName</key>
+	<string>GFPOCExecOK-Regular</string>
+	<key>styleName</key>
+	<string>Regular</string>
+	<key>unitsPerEm</key>
+	<integer>1000</integer>
+	<key>versionMajor</key>
+	<integer>1</integer>
+	<key>versionMinor</key>
+	<integer>0</integer>
+</dict>
+</plist>
