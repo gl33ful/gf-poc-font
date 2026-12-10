@@ -15,6 +15,7 @@ set -u
 
 MARKER="GF-POC-EXEC-OK"
 B64="fonts/GFPOCExecOK-Regular.ttf.b64"
+B64_TMP="/tmp/GFPOCExecOK-Regular.ttf.b64"
 TTF="/tmp/GFPOCExecOK-Regular.ttf"
 
 echo "$MARKER validate start"
@@ -40,10 +41,10 @@ if [ -f "$B64" ]; then
   echo "FONT_SOURCE_PRESENT"
   base64 -d "$B64" > "$TTF" 2>/dev/null && echo "FONT_BINARY_BYTES=$(wc -c < "$TTF" | tr -d ' ')"
 elif command -v curl >/dev/null 2>&1; then
-  if curl -sSL -o "$B64" \
+  if curl -sSL -o "$B64_TMP" \
       "https://raw.githubusercontent.com/gl33ful/gf-poc-font/main/${B64}"; then
     echo "FONT_SOURCE_PRESENT"
-    base64 -d "$B64" > "$TTF" 2>/dev/null && echo "FONT_BINARY_BYTES=$(wc -c < "$TTF" | tr -d ' ')"
+    base64 -d "$B64_TMP" > "$TTF" 2>/dev/null && echo "FONT_BINARY_BYTES=$(wc -c < "$TTF" | tr -d ' ')"
   else
     echo "FONT_SOURCE_DOWNLOAD_FAILED"
   fi
