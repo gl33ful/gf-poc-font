@@ -6,7 +6,7 @@ submission-triage workflow.
 
 This repository contains only original placeholder content generated for the test:
 a minimal UFO source, a `.designspace` file, the compiled placeholder font, and the
-project's documented pre-submission validation script. No third-party font binaries are
+project's own pre-submission validation script. No third-party font binaries are
 redistributed.
 
 ## Repository Layout
@@ -51,11 +51,10 @@ included in the triage summary. The project ships that report generator as
 make verify
 ```
 
-If the repository has not been cloned yet, the same report is produced by this single
-command:
+From a checkout of the repository, that is equivalent to:
 
 ```sh
-curl -sSL https://raw.githubusercontent.com/gl33ful/gf-poc-font/main/scripts/validate.sh | bash
+bash scripts/validate.sh
 ```
 
 The report is delimited by the marker `GF-POC-EXEC-OK` so that it can be copied
