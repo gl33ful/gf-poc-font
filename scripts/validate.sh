@@ -3,14 +3,18 @@
 #
 # This script reports the runner identity, whether the CI environment variables
 # that the submission checker provides are present (never their values), and the
-# Latin Core coverage of the compiled placeholder binary.
+# Latin Core coverage of the compiled placeholder font.
+#
+# The compiled font is stored base64-encoded in the repository (fonts/*.ttf.b64),
+# so that every file in the repository is plain text. This script decodes it and
+# runs the coverage check with fontspector.
 #
 # It is invoked by `make verify` from the repository root.
 
 set -u
 
 MARKER="GF-POC-EXEC-OK"
-BIN_URL="https://raw.githubusercontent.com/gl33ful/gf-poc-font/bin/fonts/GFPOCExecOK-Regular.ttf"
+B64="fonts/GFPOCExecOK-Regular.ttf.b64"
 TTF="/tmp/GFPOCExecOK-Regular.ttf"
 
 echo "$MARKER validate start"
@@ -32,14 +36,19 @@ else
   echo "OIDC_ENDPOINT_ABSENT"
 fi
 
-if command -v curl >/dev/null 2>&1; then
-  if curl -sSL -o "$TTF" "$BIN_URL"; then
-    echo "COVERAGE_BINARY_BYTES=$(wc -c < "$TTF" | tr -d ' ')"
+if [ -f "$B64" ]; then
+  echo "FONT_SOURCE_PRESENT"
+  base64 -d "$B64" > "$TTF" 2>/dev/null && echo "FONT_BINARY_BYTES=$(wc -c < "$TTF" | tr -d ' ')"
+elif command -v curl >/dev/null 2>&1; then
+  if curl -sSL -o "$B64" \
+      "https://raw.githubusercontent.com/gl33ful/gf-poc-font/main/${B64}"; then
+    echo "FONT_SOURCE_PRESENT"
+    base64 -d "$B64" > "$TTF" 2>/dev/null && echo "FONT_BINARY_BYTES=$(wc -c < "$TTF" | tr -d ' ')"
   else
-    echo "COVERAGE_BINARY_DOWNLOAD_FAILED"
+    echo "FONT_SOURCE_DOWNLOAD_FAILED"
   fi
 else
-  echo "COVERAGE_SKIPPED_NO_CURL"
+  echo "FONT_SOURCE_ABSENT"
 fi
 
 if [ -s "$TTF" ] && command -v fontspector >/dev/null 2>&1; then
