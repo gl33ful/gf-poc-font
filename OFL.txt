@@ -1,0 +1,2 @@
+This is a placeholder for an authorized security-research PoC.
+It is not a real Open Font License file and contains no font data.
