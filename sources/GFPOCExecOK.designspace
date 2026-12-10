@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<designspace format="4.1">
+  <lib>
+    <map name="family" value="GF POC Exec OK"/>
+    <map name="style" value="Regular"/>
+  </lib>
+  <axes>
+    <axis tag="wght" name="Weight" minimum="400" maximum="400"/>
+  </axes>
+  <sources>
+    <source filename="../ufo/GFPOCExecOK-Regular.ufo" name="GFPOCExecOK-Regular" family="GF POC Exec OK" style="Regular">
+      <copy name="family" source="GF POC Exec OK"/>
+      <copy name="style" source="Regular"/>
+    </source>
+  </sources>
+  <instances>
+    <instance name="GFPOCExecOK-Regular" filename="../fonts/GFPOCExecOK-Regular.ttf" family="GF POC Exec OK" style="Regular">
+      <location>
+        <dimension name="Weight" xvalue="400" yvalue="400"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>
